@@ -1,0 +1,115 @@
+{
+    "best_model": "Random Forest Regressor",
+    "metrics": {
+        "r2_score": 0.9563715394969623,
+        "mae": 1269.8974599303135,
+        "rmse": 1855.8572404414967
+    },
+    "all_models": {
+        "Ridge Regression": {
+            "r2_score": 0.8820843774284325,
+            "mae": 2180.17237503156,
+            "rmse": 3051.021692864156
+        },
+        "Random Forest Regressor": {
+            "r2_score": 0.9563715394969623,
+            "mae": 1269.8974599303135,
+            "rmse": 1855.8572404414967
+        },
+        "Gradient Boosting Regressor": {
+            "r2_score": 0.9260211546634277,
+            "mae": 1704.5611836621881,
+            "rmse": 2416.647990689444
+        }
+    },
+    "feature_importances": {
+        "enginesize": 0.5485206876739422,
+        "curbweight": 0.2985458593564362,
+        "highwaympg": 0.052140613657696955,
+        "horsepower": 0.03945430067214017,
+        "carwidth": 0.017007610226374932,
+        "brand": 0.015062368333324676,
+        "carlength": 0.012948885019105185,
+        "citympg": 0.0070894688874322,
+        "carbody": 0.005596406723490351,
+        "drivewheel": 0.0020272901817345013,
+        "aspiration": 0.0013223340859863676,
+        "fueltype": 0.0002841751823361968
+    },
+    "averages": {
+        "enginesize": 126.90731707317073,
+        "curbweight": 2555.5658536585365,
+        "horsepower": 104.1170731707317,
+        "carwidth": 65.90780487804878,
+        "carlength": 174.04926829268288,
+        "highwaympg": 30.75121951219512,
+        "citympg": 25.21951219512195,
+        "brand": "toyota",
+        "carbody": "sedan",
+        "fueltype": "gas",
+        "aspiration": "std",
+        "drivewheel": "fwd"
+    },
+    "feature_lists": {
+        "numeric": [
+            "enginesize",
+            "curbweight",
+            "horsepower",
+            "carwidth",
+            "carlength",
+            "highwaympg",
+            "citympg"
+        ],
+        "categorical": [
+            "brand",
+            "carbody",
+            "fueltype",
+            "aspiration",
+            "drivewheel"
+        ],
+        "brands": [
+            "alfa-romeo",
+            "audi",
+            "bmw",
+            "buick",
+            "chevrolet",
+            "dodge",
+            "honda",
+            "isuzu",
+            "jaguar",
+            "mazda",
+            "mercury",
+            "mitsubishi",
+            "nissan",
+            "peugeot",
+            "plymouth",
+            "porsche",
+            "renault",
+            "saab",
+            "subaru",
+            "toyota",
+            "volkswagen",
+            "volvo"
+        ],
+        "carbodies": [
+            "convertible",
+            "hardtop",
+            "hatchback",
+            "sedan",
+            "wagon"
+        ],
+        "fueltypes": [
+            "diesel",
+            "gas"
+        ],
+        "aspirations": [
+            "std",
+            "turbo"
+        ],
+        "drivewheels": [
+            "4wd",
+            "fwd",
+            "rwd"
+        ]
+    }
+}

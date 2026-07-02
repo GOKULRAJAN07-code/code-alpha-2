@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Predictor & Analytics Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation / Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa-solid fa-car-side"></i></div>
+                <div class="logo-text">
+                    <h1>Car Price Predictor</h1>
+                    <span>Machine Learning Task 3</span>
+                </div>
+            </div>
+            
+            <div class="model-badge">
+                <span class="pulse-indicator"></span>
+                <span id="header-model-name">Random Forest Regressor</span>
+                <span class="divider">|</span>
+                <span id="header-model-accuracy">95.6% R²</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Column 1: Feature Inputs -->
+            <section class="card control-panel animate-fade-in">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-sliders"></i> Vehicle Specifications</h2>
+                    <p>Adjust the specs below to estimate the valuation instantly</p>
+                </div>
+                
+                <div class="inputs-container">
+                    <!-- Dropdowns Group -->
+                    <div class="dropdown-grid">
+                        <div class="input-group">
+                            <label for="brand"><i class="fa-solid fa-copyright"></i> Brand / Make</label>
+                            <select id="brand">
+                                <!-- Dynamic options -->
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="carbody"><i class="fa-solid fa-car-rear"></i> Body Style</label>
+                            <select id="carbody">
+                                <!-- Dynamic options -->
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="fueltype"><i class="fa-solid fa-gas-pump"></i> Fuel Type</label>
+                            <select id="fueltype">
+                                <!-- Dynamic options -->
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="aspiration"><i class="fa-solid fa-gauge-high"></i> Aspiration</label>
+                            <select id="aspiration">
+                                <!-- Dynamic options -->
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="drivewheel"><i class="fa-solid fa-gear"></i> Drive Wheel</label>
+                            <select id="drivewheel">
+                                <!-- Dynamic options -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Sliders Group -->
+                    <div class="sliders-container">
+                        <!-- Horsepower -->
+                        <div class="slider-group">
+                            <div class="slider-info">
+                                <label for="horsepower">Horsepower</label>
+                                <span class="value-display"><span id="val-horsepower">104</span> HP</span>
+                            </div>
+                            <input type="range" id="horsepower" min="40" max="300" step="1" value="104">
+                            <div class="slider-bounds"><span>40 HP</span><span>300 HP</span></div>
+                        </div>
+                        
+                        <!-- Engine Size -->
+                        <div class="slider-group">
+                            <div class="slider-info">
+                                <label for="enginesize">Engine Size</label>
+                                <span class="value-display"><span id="val-enginesize">120</span> cid</span>
+                            </div>
+                            <input type="range" id="enginesize" min="60" max="330" step="1" value="120">
+                            <div class="slider-bounds"><span>60 cid</span><span>330 cid</span></div>
+                        </div>
+                        
+                        <!-- Curb Weight -->
+                        <div class="slider-group">
+                            <div class="slider-info">
+                                <label for="curbweight">Curb Weight</label>
+                                <span class="value-display"><span id="val-curbweight">2500</span> lbs</span>
+                            </div>
+                            <input type="range" id="curbweight" min="1500" max="4100" step="10" value="2500">
+                            <div class="slider-bounds"><span>1500 lbs</span><span>4100 lbs</span></div>
+                        </div>
+                        
+                        <!-- Highway MPG -->
+                        <div class="slider-group">
+                            <div class="slider-info">
+                                <label for="highwaympg">Highway Mileage</label>
+                                <span class="value-display"><span id="val-highwaympg">30</span> MPG</span>
+                            </div>
+                            <input type="range" id="highwaympg" min="15" max="60" step="1" value="30">
+                            <div class="slider-bounds"><span>15 MPG</span><span>60 MPG</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-actions">
+                    <button id="reset-btn" class="btn btn-secondary">
+                        <i class="fa-solid fa-rotate-left"></i> Reset to Average
+                    </button>
+                </div>
+            </section>
+
+            <!-- Column 2: Prediction Output & Model info -->
+            <div class="right-column-grid">
+                
+                <!-- Prediction Output Card -->
+                <section class="card prediction-panel animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-dollar-sign"></i> Estimated Valuation</h2>
+                        <p>Real-time market price estimate generated by our model</p>
+                    </div>
+                    
+                    <div class="prediction-display">
+                        <div class="price-container">
+                            <span id="predicted-price" class="glowing-price">₹0</span>
+                            <span class="price-currency">INR</span>
+                        </div>
+                        
+                        <div id="price-comparison" class="comparison-card">
+                            <div class="comp-icon"><i id="comp-arrow" class="fa-solid fa-arrow-up"></i></div>
+                            <div class="comp-details">
+                                <p id="comp-text">Loading comparison...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="spec-summary-tags">
+                        <div class="tag"><i class="fa-solid fa-car"></i> <span id="summary-body">Sedan</span></div>
+                        <div class="tag"><i class="fa-solid fa-oil-can"></i> <span id="summary-fuel">Gas</span></div>
+                        <div class="tag"><i class="fa-solid fa-bolt"></i> <span id="summary-hp">100 HP</span></div>
+                    </div>
+                </section>
+
+                <!-- Charts Section -->
+                <section class="card charts-panel animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="charts-tabs">
+                        <button class="tab-btn active" data-chart="scatter"><i class="fa-solid fa-chart-line"></i> Market Scatter Plot</button>
+                        <button class="tab-btn" data-chart="importance"><i class="fa-solid fa-chart-bar"></i> Feature Importances</button>
+                        <button class="tab-btn" data-chart="metrics"><i class="fa-solid fa-microchip"></i> Model Metrics</button>
+                    </div>
+                    
+                    <div class="chart-content">
+                        <!-- Scatter Plot Tab -->
+                        <div id="tab-scatter" class="tab-pane active">
+                            <div class="scatter-controls">
+                                <span class="controls-label">X-Axis:</span>
+                                <button class="btn btn-axis active" data-axis="enginesize">Engine Size</button>
+                                <button class="btn btn-axis" data-axis="horsepower">Horsepower</button>
+                                <button class="btn btn-axis" data-axis="curbweight">Curb Weight</button>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="scatter-chart"></canvas>
+                            </div>
+                            <p class="chart-note"><i class="fa-solid fa-circle-info"></i> The green glowing pulse dot represents your current configured car.</p>
+                        </div>
+                        
+                        <!-- Feature Importance Tab -->
+                        <div id="tab-importance" class="tab-pane">
+                            <div class="chart-wrapper">
+                                <canvas id="importance-chart"></canvas>
+                            </div>
+                            <p class="chart-note"><i class="fa-solid fa-circle-info"></i> Percentages show the contribution weight of each factor in price determination.</p>
+                        </div>
+
+                        <!-- Model Metrics Tab -->
+                        <div id="tab-metrics" class="tab-pane">
+                            <div class="metrics-grid">
+                                <div class="metric-card active-model">
+                                    <h3>Random Forest Regressor</h3>
+                                    <span class="badge-best">Best Model</span>
+                                    <div class="metric-item">
+                                        <span class="metric-label">R² Score</span>
+                                        <span class="metric-val" id="metric-rf-r2">95.6%</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Mean Absolute Error</span>
+                                        <span class="metric-val" id="metric-rf-mae">₹1,05,401</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Root Mean Sq. Error</span>
+                                        <span class="metric-val" id="metric-rf-rmse">₹1,54,036</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="metric-card">
+                                    <h3>Gradient Boosting Regressor</h3>
+                                    <div class="metric-item">
+                                        <span class="metric-label">R² Score</span>
+                                        <span class="metric-val" id="metric-gb-r2">92.6%</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Mean Absolute Error</span>
+                                        <span class="metric-val" id="metric-gb-mae">₹1,41,479</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Root Mean Sq. Error</span>
+                                        <span class="metric-val" id="metric-gb-rmse">₹2,00,582</span>
+                                    </div>
+                                </div>
+
+                                <div class="metric-card">
+                                    <h3>Ridge Regression</h3>
+                                    <div class="metric-item">
+                                        <span class="metric-label">R² Score</span>
+                                        <span class="metric-val" id="metric-lr-r2">88.2%</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Mean Absolute Error</span>
+                                        <span class="metric-val" id="metric-lr-mae">₹1,80,954</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Root Mean Sq. Error</span>
+                                        <span class="metric-val" id="metric-lr-rmse">₹2,53,235</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
